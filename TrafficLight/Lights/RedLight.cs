@@ -1,17 +1,27 @@
-﻿namespace TrafficLight.Lights;
+﻿using TrafficLight.Interfaces;
+using TrafficLight.Settings;
+
+namespace TrafficLight.Lights;
 
 public class RedLight : ILight
 {
+    public string Name => nameof(RedLight);
+
+    public TrafficLightColor ActiveColor => TrafficLightColor.Red;
+
     public ILight LightOn(TrafficLightManager manager)
     {
-        Console.WriteLine("LightOn RedLight");
-        manager.SetRedLight();
+        manager.SetSignal(ActiveColor, Name);
         return LightOff();
     }
 
-    public  ILight LightOff()
+    public ILight LightOff()
     {
-        return new OrangeRedLight();
+        return new YellowBeforeGreenLight();
     }
-    
+
+    public TimeSpan GetDuration(TrafficLightTimings timings)
+    {
+        return timings.RedDuration;
+    }
 }
